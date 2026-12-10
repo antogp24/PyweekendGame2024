@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjbu0ekeiimer"]
+
+[ext_resource type="Script" path="res://Globals/scene_transition.gd" id="1_k3a0p"]
+[ext_resource type="Shader" path="res://Shaders/pixelation.gdshader" id="2_t0sna"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5f880"]
+shader = ExtResource("2_t0sna")
+shader_parameter/pixel_factor = 1.0
+
+[sub_resource type="Animation" id="Animation_vgm2k"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DissolveRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PixelationRect:material:shader_parameter/pixel_factor")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_h8gs2"]
+resource_name = "dissolve"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DissolveRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tmtd1"]
+resource_name = "pixelation"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PixelationRect:material:shader_parameter/pixel_factor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ateak"]
+_data = {
+"RESET": SubResource("Animation_vgm2k"),
+"dissolve": SubResource("Animation_h8gs2"),
+"pixelation": SubResource("Animation_tmtd1")
+}
+
+[node name="SceneTransition" type="CanvasLayer"]
+script = ExtResource("1_k3a0p")
+
+[node name="DissolveRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PixelationRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_5f880")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ateak")
+}

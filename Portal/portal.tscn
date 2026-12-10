@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://dsxubj1uyxvwb"]
+
+[ext_resource type="Script" path="res://Portal/portal.gd" id="1_w4snt"]
+[ext_resource type="Texture2D" uid="uid://cqxx8y8wvohbe" path="res://Decorations/portal-Sheet.png" id="2_3hwgu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4g72"]
+atlas = ExtResource("2_3hwgu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oehxq"]
+atlas = ExtResource("2_3hwgu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vbql4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4g72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oehxq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4qwvh"]
+radius = 8.0
+
+[sub_resource type="Gradient" id="Gradient_hehgg"]
+offsets = PackedFloat32Array(0, 0.753247)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pvgj5"]
+gradient = SubResource("Gradient_hehgg")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Portal" type="Node2D"]
+script = ExtResource("1_w4snt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vbql4")
+autoplay = "default"
+frame_progress = 0.862112
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_4qwvh")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.588235, 0.607843, 0.996078, 1)
+texture = SubResource("GradientTexture2D_pvgj5")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

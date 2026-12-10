@@ -1,0 +1,110 @@
+[gd_scene load_steps=18 format=3 uid="uid://c68cwrgke0ypd"]
+
+[ext_resource type="Texture2D" uid="uid://ci5p5qfxa1x1b" path="res://Sunny-land-files/Graphical Assets/sprites/eagle/eagle-attack-1.png" id="1_11djt"]
+[ext_resource type="Script" path="res://Enemies/eagle.gd" id="1_cls1u"]
+[ext_resource type="Texture2D" uid="uid://drjkkvjip5m8v" path="res://Sunny-land-files/Graphical Assets/sprites/eagle/eagle-attack-2.png" id="2_k1ew3"]
+[ext_resource type="Texture2D" uid="uid://d4b0cddkcnygd" path="res://Sunny-land-files/Graphical Assets/sprites/eagle/eagle-attack-3.png" id="3_v8ltr"]
+[ext_resource type="Texture2D" uid="uid://d3sx63qdkw0p8" path="res://Sunny-land-files/Graphical Assets/sprites/eagle/eagle-attack-4.png" id="4_r2v0u"]
+[ext_resource type="Texture2D" uid="uid://21ds62jydcjg" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-1.png" id="5_uf65h"]
+[ext_resource type="Texture2D" uid="uid://bddlmrxhqjre8" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-2.png" id="6_gu5rr"]
+[ext_resource type="Texture2D" uid="uid://do7ipamywyf0n" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-3.png" id="7_ax65h"]
+[ext_resource type="Texture2D" uid="uid://cprtktbdxdtks" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-4.png" id="8_lkkac"]
+[ext_resource type="Texture2D" uid="uid://x2nigmh1hkyt" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-5.png" id="9_83350"]
+[ext_resource type="Texture2D" uid="uid://dfkxc7xp64tjo" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-6.png" id="10_paxqt"]
+[ext_resource type="AudioStream" uid="uid://b54813v62xyhl" path="res://SoundEffects/explosion.wav" id="13_1sqq7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pgyh8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_11djt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k1ew3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v8ltr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r2v0u")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uf65h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gu5rr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ax65h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lkkac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_83350")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_paxqt")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gfgf"]
+size = Vector2(18, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ddnp"]
+radius = 121.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_it3nk"]
+size = Vector2(26, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dsm1"]
+size = Vector2(28, 18)
+
+[node name="Eagle" type="CharacterBody2D"]
+script = ExtResource("1_cls1u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 0)
+sprite_frames = SubResource("SpriteFrames_pgyh8")
+animation = &"Attack"
+autoplay = "Attack"
+frame_progress = 0.575663
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_5gfgf")
+
+[node name="PlayerDetection" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection"]
+visible = false
+shape = SubResource("CircleShape2D_5ddnp")
+
+[node name="Death" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death"]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_it3nk")
+
+[node name="PlayerDamage" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDamage"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_1dsm1")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_1sqq7")
+volume_db = -10.0
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="PlayerDetection" to="." method="_on_player_detection_body_exited"]
+[connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="PlayerDamage" to="." method="_on_player_damage_body_entered"]

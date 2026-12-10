@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://ce0nsyd7b0bs7"]
+
+[ext_resource type="Script" path="res://Collectables/heart_filler.gd" id="1_co2sv"]
+[ext_resource type="Texture2D" uid="uid://oqwv0kspnpra" path="res://HUD/full_heart.png" id="1_nah26"]
+
+[sub_resource type="Gradient" id="Gradient_sd2jq"]
+offsets = PackedFloat32Array(0, 0.753247)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nouve"]
+gradient = SubResource("Gradient_sd2jq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kq14m"]
+radius = 5.0
+
+[node name="HeartFiller" type="Node2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_co2sv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_nah26")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(0.230469, 0.230469)
+color = Color(1, 0.427451, 0.333333, 1)
+energy = 2.0
+texture = SubResource("GradientTexture2D_nouve")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_kq14m")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

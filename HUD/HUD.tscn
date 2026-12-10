@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvqg360ph830r"]
+
+[ext_resource type="Script" path="res://HUD/HUD.gd" id="1_6y5tw"]
+[ext_resource type="Texture2D" uid="uid://bs8xwh8wrdc5g" path="res://HUD/arrow.png" id="1_vrpvp"]
+[ext_resource type="Texture2D" uid="uid://ds5cpqofl14nf" path="res://HUD/empty_heart.png" id="4_1ocp1"]
+[ext_resource type="FontFile" uid="uid://chkgnjjm53gb0" path="res://HUD/m6x11.ttf" id="4_dxr20"]
+[ext_resource type="Texture2D" uid="uid://oqwv0kspnpra" path="res://HUD/full_heart.png" id="4_m6t73"]
+[ext_resource type="Texture2D" uid="uid://djyhuihvqa8ff" path="res://Sunny-land-files/Graphical Assets/environment/Props/spike-skull.png" id="5_2dq1e"]
+[ext_resource type="Texture2D" uid="uid://r77il0id0js6" path="res://Sunny-land-files/Graphical Assets/sprites/cherry/cherry-7.png" id="6_l5uip"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_6y5tw")
+
+[node name="Left" type="TouchScreenButton" parent="."]
+position = Vector2(35, 500)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("1_vrpvp")
+
+[node name="Right" type="TouchScreenButton" parent="."]
+position = Vector2(335, 628)
+rotation = 3.14159
+scale = Vector2(4, 4)
+texture_normal = ExtResource("1_vrpvp")
+
+[node name="Up" type="TouchScreenButton" parent="."]
+position = Vector2(1131, 440)
+rotation = 1.5708
+scale = Vector2(6, 6)
+texture_normal = ExtResource("1_vrpvp")
+
+[node name="EmptyHearts" type="TextureRect" parent="."]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 47.0
+offset_bottom = 24.0
+scale = Vector2(4, 4)
+texture = ExtResource("4_1ocp1")
+stretch_mode = 1
+
+[node name="FullHearts" type="TextureRect" parent="."]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 32.0
+offset_bottom = 24.0
+scale = Vector2(4, 4)
+texture = ExtResource("4_m6t73")
+stretch_mode = 1
+
+[node name="Kills" type="Node2D" parent="."]
+
+[node name="Skull" type="Sprite2D" parent="Kills"]
+position = Vector2(530, 34)
+scale = Vector2(4, 4)
+texture = ExtResource("5_2dq1e")
+
+[node name="Text" type="Label" parent="Kills"]
+offset_left = 577.0
+offset_top = 20.0
+offset_right = 617.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dxr20")
+theme_override_font_sizes/font_size = 48
+
+[node name="Cherries" type="Node2D" parent="."]
+
+[node name="CherryIcon" type="Sprite2D" parent="Cherries"]
+position = Vector2(1011, 37)
+scale = Vector2(4, 4)
+texture = ExtResource("6_l5uip")
+
+[node name="Text" type="Label" parent="Cherries"]
+offset_left = 1058.0
+offset_top = 20.0
+offset_right = 1098.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dxr20")
+theme_override_font_sizes/font_size = 48
+
+[connection signal="pressed" from="Up" to="." method="_on_up_pressed"]

@@ -1,0 +1,125 @@
+[gd_scene load_steps=20 format=3 uid="uid://bilysn5ngr82d"]
+
+[ext_resource type="Script" path="res://Enemies/Frog.gd" id="1_wi61i"]
+[ext_resource type="Texture2D" uid="uid://21ds62jydcjg" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-1.png" id="2_4lqfo"]
+[ext_resource type="Texture2D" uid="uid://bddlmrxhqjre8" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-2.png" id="3_02ose"]
+[ext_resource type="Texture2D" uid="uid://do7ipamywyf0n" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-3.png" id="4_ggrt5"]
+[ext_resource type="Texture2D" uid="uid://cprtktbdxdtks" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-4.png" id="5_31uia"]
+[ext_resource type="Texture2D" uid="uid://x2nigmh1hkyt" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-5.png" id="6_4llaj"]
+[ext_resource type="Texture2D" uid="uid://dfkxc7xp64tjo" path="res://Sunny-land-files/Graphical Assets/sprites/enemy-death/enemy-death-6.png" id="7_syo0x"]
+[ext_resource type="Texture2D" uid="uid://bra2xgkqmboqf" path="res://Sunny-land-files/Graphical Assets/sprites/frog/idle/frog-idle-1.png" id="8_qd5y7"]
+[ext_resource type="Texture2D" uid="uid://cwce2tc4bqprn" path="res://Sunny-land-files/Graphical Assets/sprites/frog/idle/frog-idle-2.png" id="9_kovcv"]
+[ext_resource type="Texture2D" uid="uid://caw3fp66hnrrn" path="res://Sunny-land-files/Graphical Assets/sprites/frog/idle/frog-idle-3.png" id="10_xpy5l"]
+[ext_resource type="Texture2D" uid="uid://bcf6mtnevu6sm" path="res://Sunny-land-files/Graphical Assets/sprites/frog/idle/frog-idle-4.png" id="11_xy2b1"]
+[ext_resource type="Texture2D" uid="uid://riatqr4iavji" path="res://Sunny-land-files/Graphical Assets/sprites/frog/jump/frog-jump-1.png" id="12_sn33b"]
+[ext_resource type="Texture2D" uid="uid://b4q4agx7gm05" path="res://Sunny-land-files/Graphical Assets/sprites/frog/jump/frog-jump-2.png" id="13_jkyvu"]
+[ext_resource type="AudioStream" uid="uid://b54813v62xyhl" path="res://SoundEffects/explosion.wav" id="14_4ku3m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pgyh8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4lqfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_02ose")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ggrt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_31uia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4llaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_syo0x")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qd5y7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_kovcv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xpy5l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xy2b1")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_sn33b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jkyvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qd5y7")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gfgf"]
+size = Vector2(18, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ddnp"]
+radius = 132.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_it3nk"]
+size = Vector2(21, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dsm1"]
+size = Vector2(23, 15)
+
+[node name="Frog" type="CharacterBody2D"]
+script = ExtResource("1_wi61i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_pgyh8")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-0.5, 4.5)
+shape = SubResource("RectangleShape2D_5gfgf")
+
+[node name="PlayerDetection" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetection"]
+shape = SubResource("CircleShape2D_5ddnp")
+
+[node name="Death" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death"]
+position = Vector2(-0.5, -5)
+shape = SubResource("RectangleShape2D_it3nk")
+
+[node name="PlayerDamage" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDamage"]
+position = Vector2(-0.5, 6.5)
+shape = SubResource("RectangleShape2D_1dsm1")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_4ku3m")
+volume_db = -10.0
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="PlayerDetection" to="." method="_on_player_detection_body_exited"]
+[connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="PlayerDamage" to="." method="_on_player_damage_body_entered"]

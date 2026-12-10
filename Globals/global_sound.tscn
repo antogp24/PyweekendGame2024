@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://dr3p40gftu614"]
+
+[ext_resource type="Script" path="res://Globals/global_sound.gd" id="1_x00we"]
+[ext_resource type="AudioStream" uid="uid://bkqmpacm88sm6" path="res://SoundEffects/select.wav" id="2_qcq16"]
+[ext_resource type="AudioStream" uid="uid://b5vrivhimdsc" path="res://SoundEffects/teleport.wav" id="3_bh1b3"]
+[ext_resource type="AudioStream" uid="uid://co8edd1bcs0n3" path="res://Music by Pascal Belisle/platformer_level03.mp3" id="4_504u8"]
+[ext_resource type="AudioStream" uid="uid://5uepdqej8810" path="res://SoundEffects/heal.wav" id="5_rydek"]
+
+[node name="GlobalSound" type="Node"]
+script = ExtResource("1_x00we")
+
+[node name="SelectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_qcq16")
+volume_db = -2.0
+
+[node name="TeleportSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bh1b3")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_504u8")
+
+[node name="HealSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_rydek")
+volume_db = -2.0

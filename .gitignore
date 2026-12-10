@@ -1,0 +1,32 @@
+# Godot generated files
+.godot/
+
+# IDE settings
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Android build artifacts
+*.apk
+*.aab
+*.idsig
+
+# Android local build configuration
+/android/
+
+# Signing keys and credentials
+*.keystore
+*.jks
+
+# Exported builds
+build/
+dist/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Player save data
+savegame.bin
